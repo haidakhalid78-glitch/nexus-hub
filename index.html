@@ -56,9 +56,7 @@
                     <button onclick="switchTab('games')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-2">
                         <i class="fa-solid fa-gamepad text-brand-500"></i><span data-i18n="nav_games">Giochi</span>
                     </button>
-                    <button onclick="switchTab('radio')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-2">
-                        <i class="fa-solid fa-radio text-brand-500"></i><span data-i18n="nav_radio">Radio</span>
-                    </button>
+                    
                     <button onclick="switchTab('relax')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-2">
                         <i class="fa-solid fa-spa text-brand-500"></i><span data-i18n="nav_relax">Area Relax</span>
                     </button>
@@ -145,35 +143,6 @@
                     <button onclick="resetTTT()" class="mt-4 px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-sm font-bold transition shadow-lg shadow-brand-500/20">Nuova Partita</button>
                 </div>
 
-            </div>
-        </section>
-
-        <!-- SEZIONE 2: RADIO & MUSIC -->
-        <section id="tab-radio" class="tab-content space-y-6">
-            <h2 class="text-2xl font-bold flex items-center gap-3 text-white">
-                <div class="p-2.5 rounded-xl bg-brand-500/10 text-brand-500 border border-brand-500/20"><i class="fa-solid fa-radio"></i></div>
-                <span data-i18n="sec_radio">Radio & Music Live</span>
-            </h2>
-            <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-2xl">
-                <div class="flex flex-col md:flex-row items-center gap-8">
-                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="Cover" class="w-36 h-36 rounded-2xl object-cover shadow-2xl border border-slate-800">
-                    <div class="flex-grow text-center md:text-left w-full">
-                        <span id="currentStationName" class="text-xs font-bold text-brand-400 uppercase tracking-widest bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">Seleziona una Stazione</span>
-                        <h3 id="currentTrackTitle" class="text-2xl font-extrabold mt-3 text-white">Lofi Chill & Beats</h3>
-                        <div class="mt-6">
-                            <audio id="audioPlayer" controls class="w-full">
-                                <source id="audioSource" src="https://stream.zeno.fm/f3wvbbqmdg8uv" type="audio/mpeg">
-                                Il browser non supporta l'audio.
-                            </audio>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
-                    <button onclick="playRadio('Lofi Chill Radio', 'https://stream.zeno.fm/f3wvbbqmdg8uv')" class="p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-sm font-bold text-slate-200 border border-slate-700 transition text-center shadow">🎧 Lofi Chill</button>
-                    <button onclick="playRadio('Pop Hits', 'https://stream.zeno.fm/037042a9268uv')" class="p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-sm font-bold text-slate-200 border border-slate-700 transition text-center shadow">🎵 Pop Hits</button>
-                    <button onclick="playRadio('Jazz Relax', 'https://stream.zeno.fm/4v34y2338bhvv')" class="p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-sm font-bold text-slate-200 border border-slate-700 transition text-center shadow">🎷 Jazz Bar</button>
-                    <button onclick="playRadio('Classical Music', 'https://stream.zeno.fm/912384a9268uv')" class="p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-sm font-bold text-slate-200 border border-slate-700 transition text-center shadow">🎻 Classica</button>
-                </div>
             </div>
         </section>
 
@@ -276,7 +245,7 @@
                 hero_title: "Esplora, Gioca e Rilassati Senza Limiti",
                 hero_subtitle: "Tutto ciò che ami in un'unica piattaforma multilingue istantanea, interattiva e gratuita.",
                 sec_games: "Arcade & Mini-Games",
-                sec_radio: "Radio & Music Live",
+                sec_radio: "Audio externe désactivé",
                 sec_relax: "Area Relax & Meditazione",
                 sound_rain: "Pioggia Rilassante",
                 sound_forest: "Natura & Uccelli",
@@ -373,15 +342,6 @@
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             document.getElementById('tab-' + tabId).classList.add('active');
-        }
-
-        function playRadio(name, url) {
-            const player = document.getElementById('audioPlayer');
-            const source = document.getElementById('audioSource');
-            document.getElementById('currentStationName').textContent = name;
-            source.src = url;
-            player.load();
-            player.play();
         }
 
         let ambientOsc = null;
